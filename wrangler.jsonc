@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "personal-vue-tailwind",
+  "name": "portfolio-vue-tailwind",
   "compatibility_date": "2026-12-10",
 
   // Static-only Worker (tanpa kode Worker). `wrangler deploy` mengunggah ./dist.

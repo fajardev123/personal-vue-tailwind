@@ -1,9 +1,0 @@
-# SPA fallback untuk Cloudflare Pages.
-# Semua path yang tidak cocok dengan file statis dilayani index.html (status 200)
-# agar vue-router (createWebHistory) bisa menangani routing di browser.
-#
-# Catatan: Cloudflare Workers static assets TIDAK mendukung rewrite status 200
-# (hanya 301/302/303/307/308), jadi baris ini diabaikan di Workers. Untuk Workers,
-# fallback diatur lewat `not_found_handling` di wrangler.jsonc.
-
-/*  /index.html  200

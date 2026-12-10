@@ -2,14 +2,16 @@
 #
 # Cara pakai:
 #   1. Rename file ini menjadi `wrangler.toml` (Wrangler/Pages hanya membaca
-#      nama baku; `wrangler.jsonc` untuk Workers selalu menang jika keduanya ada).
+#      nama baku; `wrangler.jsonc` selalu menang jika keduanya ada).
 #   2. Hapus/rename `wrangler.jsonc` agar tidak membingungkan Wrangler.
 #   3. Hubungkan repo di dashboard Cloudflare Pages (Build command: `yarn build`,
 #      Build output directory: `dist`), atau:
-#        yarn build && yarn wrangler pages deploy dist --project-name personal-vue-tailwind
+#        yarn deploy:pages
 #
-# SPA fallback untuk Pages disediakan oleh public/_redirects (/* /index.html 200).
+# SPA fallback untuk Pages dibuat oleh `scripts/pages-postbuild.mjs` (menulis
+# dist/_redirects). File itu sengaja TIDAK ada di public/ karena Workers static
+# assets menolak rewrite 200 (`/* /index.html 200`) dan deploy jadi gagal.
 
-name = "personal-vue-tailwind"
+name = "portfolio-vue-tailwind"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-10"

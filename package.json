@@ -1,5 +1,5 @@
 {
-  "name": "personal-vue-tailwind",
+  "name": "portfolio-vue-tailwind",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "deploy": "yarn build && wrangler deploy",
-    "deploy:pages": "yarn build && wrangler pages deploy dist --project-name personal-vue-tailwind",
+    "deploy:pages": "yarn build && node scripts/pages-postbuild.mjs && wrangler pages deploy dist --project-name portfolio-vue-tailwind",
     "preview:cf": "wrangler dev",
     "build-only": "vite build",
     "type-check": "vue-tsc --build --force",

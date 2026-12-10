@@ -45,7 +45,9 @@ Dua target sudah disiapkan; pilih salah satu.
 
 ### Opsi 1 — Cloudflare Workers (static assets)
 
-Config aktif: `wrangler.jsonc` (`assets.directory = ./dist`, `not_found_handling = single-page-application`).
+Config aktif: `wrangler.jsonc` (`name = portfolio-vue-tailwind`, `assets.directory = ./dist`,
+`not_found_handling = single-page-application`). Nama Worker **harus** sama dengan project
+yang terhubung di Workers Builds, kalau tidak Cloudflare menimpa nama dari CI dan menawarkan PR.
 
 ```sh
 yarn deploy          # = yarn build && wrangler deploy
@@ -61,9 +63,12 @@ Build di CI/Cloudflare: **build command** `yarn build`, **deploy command** `npx 
 2. Hubungkan repo di dashboard Pages: build command `yarn build`, output directory `dist`.
 3. Atau manual: `yarn deploy:pages`.
 
-SPA fallback di Pages memakai `public/_redirects` (`/* /index.html 200`) yang otomatis
-ikut tersalin ke `dist/`. Catatan: Workers tidak mendukung rewrite status 200, jadi di
-Workers baris itu diabaikan dan fallback diatur `not_found_handling`.
+SPA fallback di Pages dibuat oleh `scripts/pages-postbuild.mjs`, yang menulis
+`dist/_redirects` (`/* /index.html 200`) setelah build. File itu sengaja **tidak** ditaruh
+di `public/`: kalau ikut ke `dist/`, deploy ke Workers gagal dengan
+`Invalid _redirects configuration: Infinite loop detected in this rule [code: 100324]`
+karena Workers static assets tidak mendukung rewrite status 200. Di Workers, fallback
+sepenuhnya diatur `not_found_handling`.
 
 ### Catatan build di Cloudflare
 
@@ -74,4 +79,6 @@ Workers baris itu diabaikan dan fallback diatur `not_found_handling`.
   Kalau nanti menambah CSP, sesuaikan dengan resource yang benar-benar dimuat.
 - File `.env*` tidak ikut ter-commit; set variabel di dashboard Cloudflare
   (Settings → Variables and Secrets). Untuk secret lokal pakai `.dev.vars` (sudah di-ignore).
+- `wrangler deploy --dry-run` **tidak** memvalidasi isi `_redirects`/`_headers`; validasi
+  itu terjadi di server saat upload asset, jadi uji dengan `yarn preview:cf` sebelum push.
 # portfolio-vue-tailwind
