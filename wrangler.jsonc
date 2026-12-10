@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "personal-vue-tailwind",
+  "compatibility_date": "2026-12-10",
+
+  // Static-only Worker (tanpa kode Worker). `wrangler deploy` mengunggah ./dist.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    // vue-router memakai createWebHistory, jadi semua path tak dikenal harus
+    // mengembalikan index.html (200) supaya refresh di /about tidak 404.
+    "not_found_handling": "single-page-application"
+  }
+}

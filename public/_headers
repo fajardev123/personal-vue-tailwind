@@ -1,0 +1,13 @@
+# Header respons statis (didukung Cloudflare Pages maupun Workers static assets).
+# Berlaku hanya untuk asset; tidak untuk respons yang dihasilkan kode Worker.
+
+# Aset hasil build Vite punya hash di nama file -> aman di-cache selamanya.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# index.html dan file publik lain: biarkan default (revalidate) agar update cepat terlihat.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), microphone=(), camera=()

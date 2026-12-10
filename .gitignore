@@ -1,3 +1,20 @@
+# Dependencies
+node_modules
+.pnp.*
+
+# Yarn
+# .yarn/releases (yarnPath) dan .yarnrc.yml sengaja di-commit agar versi Yarn terkunci.
+# Cache TIDAK di-commit: isinya binary platform-specific (darwin vs linux builder Cloudflare).
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+.yarn/build-state.yml
+
+# Build output
+dist
+dist-ssr
+*.local
+
 # Logs
 logs
 *.log
@@ -7,19 +24,42 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-.DS_Store
-dist
-dist-ssr
+# Test / coverage
 coverage
-*.local
-
 /cypress/videos/
 /cypress/screenshots/
+/test-results/
+/playwright-report/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Cloudflare / Wrangler
+.wrangler
+.cloudflare
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Vite
+.vite
+.vite-ssr
+*.timestamp-*
+
+# Caches
+.cache
+.eslintcache
+.stylelintcache
+.oxlintcache
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
 *.suo
 *.ntvs*
@@ -27,4 +67,12 @@ coverage
 *.sln
 *.sw?
 
-*.tsbuildinfo
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Misc
+*.pem
+.vercel
+.netlify

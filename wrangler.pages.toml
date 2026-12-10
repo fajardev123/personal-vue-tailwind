@@ -1,0 +1,15 @@
+# Konfigurasi alternatif untuk Cloudflare Pages.
+#
+# Cara pakai:
+#   1. Rename file ini menjadi `wrangler.toml` (Wrangler/Pages hanya membaca
+#      nama baku; `wrangler.jsonc` untuk Workers selalu menang jika keduanya ada).
+#   2. Hapus/rename `wrangler.jsonc` agar tidak membingungkan Wrangler.
+#   3. Hubungkan repo di dashboard Cloudflare Pages (Build command: `yarn build`,
+#      Build output directory: `dist`), atau:
+#        yarn build && yarn wrangler pages deploy dist --project-name personal-vue-tailwind
+#
+# SPA fallback untuk Pages disediakan oleh public/_redirects (/* /index.html 200).
+
+name = "personal-vue-tailwind"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-10"
