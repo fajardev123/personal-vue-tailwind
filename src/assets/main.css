@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .hamburger.is-active .hamburger-inner,
+  .hamburger.is-active .hamburger-inner::before,
+  .hamburger.is-active .hamburger-inner::after {
+    @apply bg-teal-600;
+  }
+
+  html {
+    @apply scroll-smooth scroll-pt-24 overflow-x-hidden;
+  }
+
+  body {
+    @apply overflow-x-hidden;
+  }
+}
